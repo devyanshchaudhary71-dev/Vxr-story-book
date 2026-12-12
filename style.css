@@ -1,0 +1,440 @@
+:root {
+  --pink-main: #ff5fa2;
+  --pink-deep: #d9387c;
+  --pink-soft: #ffb3d4;
+  --pink-blush: rgba(255, 228, 240, 0.82);
+  --pink-card: rgba(34, 12, 24, 0.72);
+  --pink-sheet: rgba(26, 8, 18, 0.64);
+  --pink-border: rgba(255, 145, 194, 0.45);
+  --text-light: #fff5fa;
+  --text-soft: #ffd6e8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--text-light);
+  background-color: #1a0712;
+  overflow-x: hidden;
+}
+
+/* Pinterest Wallpaper Always Visible */
+.wallpaper-bg {
+  position: fixed;
+  inset: 0;
+  background-image: url("https://i.pinimg.com/736x/15/d5/a6/15d5a6cc94521ef6fa66569d493958e2.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  z-index: -2;
+}
+
+.pink-veil {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 105, 180, 0.18), rgba(20, 4, 14, 0.42));
+  z-index: -1;
+}
+
+.app-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.glass-pink {
+  background: var(--pink-card);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid var(--pink-border);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(255, 65, 145, 0.22);
+}
+
+/* Lighter transparency on story sheet so wallpaper shines through */
+.glass-wallpaper-sheet {
+  background: var(--pink-sheet);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1.5px solid var(--pink-border);
+  border-radius: 20px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.top-header {
+  padding: 16px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.poet-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, #ff5fa2, #ff8ec0);
+  color: #240514;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.brand-area h1 {
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 10px rgba(255, 95, 162, 0.55);
+}
+
+.subtitle {
+  color: var(--text-soft);
+  font-size: 0.88rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.discord-pill {
+  background: rgba(255, 95, 162, 0.18);
+  border: 1px solid var(--pink-border);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+}
+
+.btn-pink {
+  background: linear-gradient(135deg, #ff5fa2, #e02875);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 95, 162, 0.4);
+  transition: transform 0.15s ease;
+}
+
+.btn-pink:hover {
+  transform: translateY(-1px);
+}
+
+.btn-soft {
+  background: rgba(255, 182, 213, 0.16);
+  color: var(--text-light);
+  border: 1px solid var(--pink-border);
+  border-radius: 12px;
+  padding: 9px 14px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.book-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .book-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chapters-sidebar {
+  padding: 16px;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-top h2 {
+  font-size: 1.08rem;
+  margin-bottom: 4px;
+}
+
+.small-note {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  margin-bottom: 12px;
+}
+
+.parts-list {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.part-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 160, 205, 0.25);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--text-light);
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s ease;
+}
+
+.part-item:hover, .part-item.active {
+  background: rgba(255, 95, 162, 0.28);
+  border-color: #ff7eb6;
+}
+
+.part-item .p-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: block;
+}
+
+.part-item .p-sub {
+  font-size: 0.73rem;
+  color: var(--text-soft);
+}
+
+.reader-canvas {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 82vh;
+}
+
+.reader-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 1px solid var(--pink-border);
+  padding-bottom: 14px;
+}
+
+.part-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffb8d9;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.reader-topbar h2 {
+  font-size: 1.4rem;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.reader-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reader-meta span {
+  background: rgba(255, 95, 162, 0.22);
+  border: 1px solid var(--pink-border);
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+.story-scroll-area {
+  line-height: 1.88;
+  font-size: 1.02rem;
+  color: #fff7fb;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.story-scroll-area h3 {
+  color: #ff9ec9;
+  font-size: 1.15rem;
+  margin-top: 8px;
+  border-left: 3px solid #ff5fa2;
+  padding-left: 10px;
+}
+
+.dialogue-box {
+  background: rgba(255, 95, 162, 0.14);
+  border-left: 3px solid #ff7eb6;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-style: italic;
+}
+
+.reader-footer {
+  margin-top: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pink-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.poet-signature-box .sig-line {
+  font-size: 0.95rem;
+  color: #ffc6e0;
+}
+
+.poet-signature-box .ai-sign {
+  font-size: 0.82rem;
+  color: #ff94c4;
+  margin-top: 3px;
+}
+
+.btn-complete {
+  background: linear-gradient(135deg, #ff4f9a, #b81d65);
+  color: #fff;
+  border: 1.5px solid #ffc2de;
+  border-radius: 14px;
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255, 79, 154, 0.45);
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 3, 8, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-modal {
+  max-width: 820px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--pink-border);
+  padding-bottom: 10px;
+}
+
+.admin-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--pink-border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.admin-toggles {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+
+.admin-btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+input[type="text"], input[type="password"], select, textarea {
+  width: 100%;
+  background: rgba(18, 5, 13, 0.85);
+  color: #fff;
+  border: 1px solid var(--pink-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modal-actions.center {
+  justify-content: center;
+}
+
+.celebration-box {
+  text-align: center;
+}
+
+.confetti-icon {
+  font-size: 2.2rem;
+}
+
+.error-text {
+  color: #ff809b;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.success-text {
+  color: #8affc1;
+  font-size: 0.85rem;
+  font-weight: 600;
+  }
+  

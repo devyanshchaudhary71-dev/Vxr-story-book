@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vexorials Book Story — Poet ! EREN !</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Fixed Pinterest Wallpaper Background -->
+  <div class="wallpaper-bg" aria-hidden="true"></div>
+  <div class="pink-veil" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header glass-pink">
+      <div class="brand-area">
+        <span class="poet-badge">✨ POET : !   EREN ! ✨</span>
+        <h1>VEXORIALS BOOK STORY</h1>
+        <p class="subtitle">Seoul Shadows &amp; Crimson Promises • 20-Part Korean Drama Saga</p>
+      </div>
+
+      <div class="header-actions">
+        <div class="discord-pill">
+          <span>💬 Unlock Codes: <strong>Vexorials Discord Server</strong></span>
+        </div>
+        <button id="openPoetAuthBtn" class="btn-pink">🌸 Poet Panel</button>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Layout -->
+    <main class="book-layout">
+      <!-- Left Sidebar: 20 Chapters Index -->
+      <aside class="chapters-sidebar glass-pink">
+        <div class="sidebar-top">
+          <h2>📖 Story Parts (1 – 20)</h2>
+          <p class="small-note">Part 1 is Released. Parts 2–20 require Discord Unlock Codes.</p>
+        </div>
+        <div id="partsListContainer" class="parts-list"></div>
+      </aside>
+
+      <!-- Right Reader Canvas (Written directly over the visible wallpaper) -->
+      <section class="reader-canvas glass-wallpaper-sheet">
+        <div class="reader-topbar">
+          <div>
+            <span id="activePartBadge" class="part-tag">PART 01 • RELEASED</span>
+            <h2 id="activePartTitle">Loading Story...</h2>
+          </div>
+          <div class="reader-meta">
+            <span id="readingTimeBadge">⏱️ ~60 Min Read</span>
+            <span id="wordCountBadge">📝 Deep Episode</span>
+          </div>
+        </div>
+
+        <!-- Story Text Written Over Wallpaper -->
+        <article id="storyContentArea" class="story-scroll-area"></article>
+
+        <!-- End of Part Action & Signature -->
+        <div class="reader-footer">
+          <div class="poet-signature-box">
+            <p class="sig-line">Written &amp; Crafted with Heart by <strong>!   EREN !</strong></p>
+            <p class="ai-sign">— Co-Signed by Gemini ✨ (Vexorials Literary Archive)</p>
+          </div>
+
+          <button id="completePartBtn" class="btn-complete">
+            🎉 Mark Part as Completed
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Unlock Part Modal -->
+  <div id="unlockModal" class="modal-backdrop hidden">
+    <div class="modal-card glass-pink">
+      <h3 id="unlockModalTitle">🔒 Unlock Part</h3>
+      <p id="unlockModalDesc" class="muted">
+        Yeh part abhi locked hai. Unlock code aapko <strong>Vexorials ke Discord Server</strong> par milega!
+      </p>
+      <input type="text" id="partCodeInput" placeholder="Enter Discord Unlock Code..." />
+      <p id="unlockErrorMsg" class="error-text hidden"></p>
+      <div class="modal-actions">
+        <button id="cancelUnlockBtn" class="btn-soft">Cancel</button>
+        <button id="confirmUnlockBtn" class="btn-pink">Unlock Part</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Completion Celebration Modal -->
+  <div id="congratsModal" class="modal-backdrop hidden">
+    <div class="modal-card glass-pink celebration-box">
+      <div class="confetti-icon">🌸🎉✨</div>
+      <h2>Congratulations you have complete this part</h2>
+      <p id="congratsSubtext" class="muted">
+        Aapne is episode ko poora padh liya hai! Agla part unlock karne ke liye Vexorials Discord Server se code lein.
+      </p>
+      <div class="modal-actions center">
+        <button id="closeCongratsBtn" class="btn-pink">Continue Reading 💖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Poet Panel Login Modal -->
+  <div id="poetLoginModal" class="modal-backdrop hidden">
+    <div class="modal-card glass-pink">
+      <h3>🌸 Poet Panel Access</h3>
+      <p class="muted">Enter Poet Secret Passcode to manage all 20 story parts:</p>
+      <input type="password" id="poetPassInput" placeholder="Enter Poet Code..." />
+      <p id="poetLoginError" class="error-text hidden">Incorrect Poet Passcode!</p>
+      <div class="modal-actions">
+        <button id="cancelPoetLoginBtn" class="btn-soft">Close</button>
+        <button id="submitPoetLoginBtn" class="btn-pink">Enter Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Poet Panel Full Admin Modal -->
+  <div id="poetAdminModal" class="modal-backdrop hidden">
+    <div class="modal-card admin-modal glass-pink">
+      <div class="admin-header">
+        <div>
+          <h3>👑 Poet Control Panel — !   EREN !</h3>
+          <p class="muted">Release, Lock, Unlock, Edit Story Parts &amp; Change Discord Codes</p>
+        </div>
+        <button id="closePoetAdminBtn" class="btn-soft">✕ Close</button>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Quick Global Controls -->
+        <div class="admin-box">
+          <h4>⚡ Quick Global Actions</h4>
+          <div class="admin-btn-row">
+            <button id="unlockAllPartsBtn" class="btn-pink">🔓 Unlock All 20 Parts</button>
+            <button id="lockExceptOneBtn" class="btn-soft">🔒 Lock Parts 2–20</button>
+            <button id="releaseAllPartsBtn" class="btn-pink">🚀 Release All Parts</button>
+            <button id="resetDefaultBtn" class="btn-soft">♻️ Reset Default Data</button>
+          </div>
+        </div>
+
+        <!-- Per-Part Editor -->
+        <div class="admin-box">
+          <h4>🛠️ Edit / Manage Individual Story Part</h4>
+          <label class="field-label">Select Story Part (1–20):</label>
+          <select id="adminPartSelect"></select>
+
+          <div class="admin-row-2">
+            <div>
+              <label class="field-label">Part Title:</label>
+              <input type="text" id="adminPartTitleInput" />
+            </div>
+            <div>
+              <label class="field-label">Unlock Code (Discord):</label>
+              <input type="text" id="adminPartCodeInput" />
+            </div>
+          </div>
+
+          <div class="admin-toggles">
+            <label><input type="checkbox" id="adminReleasedCheck" /> Released (Publicly Visible)</label>
+            <label><input type="checkbox" id="adminLockedCheck" /> Locked (Requires Code)</label>
+          </div>
+
+          <label class="field-label">Edit Story Content:</label>
+          <textarea id="adminPartContentInput" rows="7"></textarea>
+
+          <div class="admin-btn-row">
+            <button id="savePartChangesBtn" class="btn-pink">💾 Save Part Changes</button>
+            <button id="quickUnlockSelectedBtn" class="btn-soft">🔓 Unlock Selected</button>
+            <button id="quickLockSelectedBtn" class="btn-soft">🔒 Lock Selected</button>
+          </div>
+          <p id="adminSaveNotice" class="success-text hidden">✅ Changes saved successfully!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="story_data.js"></script>
+  <script src="app.js"></script>
+</body>
+  </html>
+  
